@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Daily English Vocabulary Learning Habit Builder - Expand your vocabulary with daily words and phrases">
+    <title>Vocab Terminal | Daily English Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Special+Elite&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- CRT Screen Effects Overlay -->
+    <div class="crt-overlay"></div>
+    <div class="scanlines"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="terminal-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="terminal-icon">▣</div>
+                    <div class="title-block">
+                        <h1 class="main-title">VOCAB TERMINAL</h1>
+                        <p class="subtitle">:: Daily English Learning System v2.0 ::</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="settingsBtn" class="retro-btn settings-btn">
+                        <span class="btn-icon">⚙</span>
+                        <span class="btn-text">SETTINGS</span>
+                    </button>
+                    <button id="historyBtn" class="retro-btn history-btn">
+                        <span class="btn-icon">📜</span>
+                        <span class="btn-text">HISTORY</span>
+                    </button>
+                </div>
+            </div>
+            <div class="status-bar">
+                <span class="status-item" id="dateDisplay">DATE: LOADING...</span>
+                <span class="status-item" id="wordsLearned">WORDS LEARNED: 0</span>
+                <span class="status-item" id="phrasesLearned">PHRASES LEARNED: 0</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Word of the Day Section -->
+            <section class="vocab-section" id="wordSection">
+                <div class="section-header">
+                    <span class="section-label">[ WORD OF THE DAY ]</span>
+                    <button class="refresh-btn" id="newWordBtn" title="Generate New Word">↻ NEW</button>
+                </div>
+                <div class="vocab-card" id="wordCard">
+                    <div class="card-front">
+                        <div class="word-display" id="wordDisplay">
+                            <span class="word-text">Loading...</span>
+                            <div class="pronunciation-row">
+                                <span class="pronunciation" id="wordPronunciation"></span>
+                                <button class="speak-btn" id="speakWordBtn" title="Listen to pronunciation">🔊</button>
+                            </div>
+                        </div>
+                        <div class="know-prompt" id="wordKnowPrompt">
+                            <p class="prompt-text">▸ Do you know this word?</p>
+                            <div class="prompt-buttons">
+                                <button class="prompt-btn yes-btn" data-action="yes" data-type="word">YES, I KNOW
+                                    IT</button>
+                                <button class="prompt-btn no-btn" data-action="no" data-type="word">NO, TEACH
+                                    ME</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-details" id="wordDetails">
+                        <!-- Details populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Phrase of the Day Section -->
+            <section class="vocab-section" id="phraseSection">
+                <div class="section-header">
+                    <span class="section-label">[ PHRASE OF THE DAY ]</span>
+                    <button class="refresh-btn" id="newPhraseBtn" title="Generate New Phrase">↻ NEW</button>
+                </div>
+                <div class="vocab-card" id="phraseCard">
+                    <div class="card-front">
+                        <div class="phrase-display" id="phraseDisplay">
+                            <span class="phrase-text">Loading...</span>
+                            <button class="speak-btn" id="speakPhraseBtn" title="Listen to pronunciation">🔊</button>
+                        </div>
+                        <div class="know-prompt" id="phraseKnowPrompt">
+                            <p class="prompt-text">▸ Do you know this phrase?</p>
+                            <div class="prompt-buttons">
+                                <button class="prompt-btn yes-btn" data-action="yes" data-type="phrase">YES, I KNOW
+                                    IT</button>
+                                <button class="prompt-btn no-btn" data-action="no" data-type="phrase">NO, TEACH
+                                    ME</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-details" id="phraseDetails">
+                        <!-- Details populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="terminal-footer">
+            <div class="footer-content">
+                <span class="footer-text">SYSTEM READY</span>
+                <span class="blink-cursor">█</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal" id="historyModal">
+        <div class="modal-content history-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">[ LEARNING HISTORY ]</h2>
+                <button class="modal-close" id="closeHistoryBtn">×</button>
+            </div>
+            <div class="search-container">
+                <input type="text" id="historySearch" class="search-input" placeholder="SEARCH HISTORY...">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="history-tabs">
+                <button class="tab-btn active" data-tab="words">WORDS</button>
+                <button class="tab-btn" data-tab="phrases">PHRASES</button>
+                <button class="tab-btn" data-tab="known">ALREADY KNOWN</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <!-- History items populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content settings-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">[ NOTIFICATION SETTINGS ]</h2>
+                <button class="modal-close" id="closeSettingsBtn">×</button>
+            </div>
+            <div class="settings-content">
+                <div class="notification-status" id="notificationStatus">
+                    <span class="status-label">Notification Status:</span>
+                    <span class="status-value" id="notifStatusValue">CHECKING...</span>
+                </div>
+                <button class="retro-btn enable-notif-btn" id="enableNotifBtn">
+                    ENABLE NOTIFICATIONS
+                </button>
+
+                <div class="time-settings">
+                    <h3 class="settings-subtitle">▸ Set Reminder Times (3x Daily)</h3>
+                    <div class="time-input-group">
+                        <label class="time-label">
+                            <span class="label-text">Morning:</span>
+                            <input type="time" id="time1" class="time-input" value="09:00">
+                        </label>
+                        <label class="time-label">
+                            <span class="label-text">Afternoon:</span>
+                            <input type="time" id="time2" class="time-input" value="14:00">
+                        </label>
+                        <label class="time-label">
+                            <span class="label-text">Evening:</span>
+                            <input type="time" id="time3" class="time-input" value="19:00">
+                        </label>
+                    </div>
+                </div>
+                <button class="retro-btn save-btn" id="saveSettingsBtn">
+                    SAVE SETTINGS
+                </button>
+                <div class="settings-info">
+                    <p class="info-text">※ Notifications will remind you to learn new words.</p>
+                    <p class="info-text">※ Keep the browser tab open for notifications to work.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Known Word Confirmation Modal -->
+    <div class="modal" id="knownModal">
+        <div class="modal-content known-modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="knownModalTitle">[ CONFIRM ]</h2>
+                <button class="modal-close" id="closeKnownBtn">×</button>
+            </div>
+            <div class="known-content">
+                <p class="known-text">You indicated you already know:</p>
+                <p class="known-word" id="knownWordDisplay"></p>
+                <p class="known-text">This will be marked as 'Already Known' and won't appear again.</p>
+                <div class="known-buttons">
+                    <button class="retro-btn confirm-btn" id="confirmKnownBtn">CONFIRM</button>
+                    <button class="retro-btn cancel-btn" id="cancelKnownBtn">CANCEL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail View Modal (for history items) -->
+    <div class="modal" id="detailModal">
+        <div class="modal-content detail-modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="detailModalTitle">[ DETAILS ]</h2>
+                <button class="modal-close" id="closeDetailBtn">×</button>
+            </div>
+            <div class="detail-content" id="detailContent">
+                <!-- Detail content populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="vocabulary-data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
